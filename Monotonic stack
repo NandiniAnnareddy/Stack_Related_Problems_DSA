@@ -22,3 +22,46 @@ class Solution:
         for i in range(0,n):
             mini += arr[i]*(nse[i]-i)*(i-pse[i])
         return mini % (10**9 + 7)
+
+# Leetcode - 2104 - Sum of SubArray Ranges
+class Solution:
+    def subArrayRanges(self, arr: List[int]) -> int:
+        n = len(arr)
+        pse = [-1]*n
+        nse = [n]*n
+        pge = [-1]*n
+        nge = [n]*n
+        stack = []
+        for i in range(0,n):
+            while(len(stack)!=0 and arr[stack[-1]]>arr[i]):
+                stack.pop()
+            if stack:
+                pse[i] = stack[-1]
+            stack.append(i)
+        stack = []
+        for i in range(0,n):
+            while(len(stack)!=0 and arr[stack[-1]]<arr[i]):
+                stack.pop()
+            if stack:
+                pge[i] = stack[-1]
+            stack.append(i)
+        stack = []
+        for i in range(n-1,-1,-1):
+            while(len(stack)!=0 and arr[stack[-1]]>=arr[i]):
+                stack.pop()
+            if stack :
+                nse[i] = stack[-1]
+            stack.append(i)
+        stack = []
+        for i in range(n-1,-1,-1):
+            while(len(stack)!=0 and arr[stack[-1]]<=arr[i]):
+                stack.pop()
+            if stack :
+                nge[i] = stack[-1]
+            stack.append(i)
+        mini,maxi = 0,0
+        for i in range(0,n):
+            mini += arr[i]*(nse[i]-i)*(i-pse[i])
+            maxi += arr[i]*(nge[i]-i)*(i-pge[i])
+        return maxi - mini
+
